@@ -22,6 +22,7 @@
                 (prev.haskell.packageOverrides or (_: _: { })) (hself: hsuper: {
                   df1 = hsClean (hself.callPackage ./df1 { });
                   df1-html = hsClean (hself.callPackage ./df1-html { });
+                  df1-wai = hsClean (hself.callPackage ./df1-wai { });
                   di = hsClean (hself.callPackage ./di { });
                   di-core = hsClean (hself.callPackage ./di-core { });
                   di-df1 = hsClean (hself.callPackage ./di-df1 { });
@@ -43,6 +44,7 @@
             constituents = [
               config.packages.df1
               config.packages.df1-html
+              config.packages.df1-wai
               config.packages.di
               config.packages.di-core
               config.packages.di-df1
@@ -52,7 +54,7 @@
             ];
           };
           inherit (pkgs.haskell.packages.ghc98)
-            df1 df1-html di di-core di-df1 di-handle di-monad;
+            df1 df1-html df1-wai di di-core di-df1 di-handle di-monad;
         };
         devShells = {
           default = config.devShells.ghc;
@@ -60,6 +62,7 @@
             packages = p: [
               p.df1
               p.df1-html
+              p.df1-wai
               p.di
               p.di-core
               p.di-df1

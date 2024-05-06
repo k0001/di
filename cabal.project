@@ -9,3 +9,4 @@ packages:
   di-handle/
   di-monad/
   df1-html/
+  df1-wai/
