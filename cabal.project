@@ -2,11 +2,12 @@ documentation: True
 tests: True
 jobs: $ncpus
 packages:
+  df1-html/
+  df1-wai/
   df1/
-  di/
   di-core/
   di-df1/
   di-handle/
   di-monad/
-  df1-html/
-  df1-wai/
+  di-wai/
+  di/

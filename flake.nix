@@ -28,6 +28,7 @@
                   di-df1 = hsClean (hself.callPackage ./di-df1 { });
                   di-handle = hsClean (hself.callPackage ./di-handle { });
                   di-monad = hsClean (hself.callPackage ./di-monad { });
+                  di-wai = hsClean (hself.callPackage ./di-wai { });
                 });
             };
           })
@@ -50,11 +51,12 @@
               config.packages.di-df1
               config.packages.di-handle
               config.packages.di-monad
+              config.packages.di-wai
               config.devShells.ghc
             ];
           };
           inherit (pkgs.haskell.packages.ghc98)
-            df1 df1-html df1-wai di di-core di-df1 di-handle di-monad;
+            df1 df1-html df1-wai di di-core di-df1 di-handle di-monad di-wai;
         };
         devShells = {
           default = config.devShells.ghc;
@@ -68,6 +70,7 @@
               p.di-df1
               p.di-handle
               p.di-monad
+              p.di-wai
             ];
             withHoogle = true;
             nativeBuildInputs =

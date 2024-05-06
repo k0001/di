@@ -1,0 +1,28 @@
+cabal-version: >=1.18
+name: di-wai
+version: 0.1
+author: Renzo Carbonara
+maintainer: renλren.zone
+copyright: Renzo Carbonara 2024
+license: BSD3
+license-file: LICENSE.txt
+extra-source-files: README.md CHANGELOG.md
+category: Logging
+build-type: Simple
+synopsis: Di logging for WAI requests and responses
+description: Di loggign for WAI requests and responses
+homepage: https://github.com/k0001/di
+bug-reports: https://github.com/k0001/di/issues
+
+library
+  hs-source-dirs: lib
+  default-language: GHC2021
+  exposed-modules: Di.Wai
+  build-depends:
+    base >=4.9 && <5.0,
+    df1-wai,
+    di-df1,
+    vault,
+    wai
+  ghc-options: -Wall -O2
+
