@@ -1,4 +1,4 @@
-cabal-version: >=1.18
+cabal-version: 1.18
 name: df1-wai
 version: 0.1
 author: Renzo Carbonara
@@ -20,6 +20,7 @@ library
   exposed-modules: Df1.Wai
   build-depends:
     base >=4.9 && <5.0,
+    bytestring,
     df1 >=0.3,
     http-types,
     text,

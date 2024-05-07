@@ -3,10 +3,13 @@
 
 module Df1.Wai (request, response) where
 
+import Data.ByteString.Builder qualified as BB
 import Data.Functor
+import Data.List qualified as List
 import Data.Maybe
-import Data.Text qualified as T
 import Data.Text.Encoding qualified as T
+import Data.Text.Lazy qualified as TL
+import Data.Text.Lazy.Encoding qualified as TL
 import Df1
 import Network.HTTP.Types
 import Network.Wai
@@ -19,30 +22,22 @@ request r =
             ("host", value (T.decodeUtf8 x))
       ,
          [ ("method", value (T.decodeUtf8 (requestMethod r)))
-         , ("path", value (T.intercalate "/" (pathInfo r)))
-         , ("query", value (T.decodeUtf8 (renderQuery False (queryString r))))
          ,
-            ( "http"
-            , let HttpVersion mj mn = httpVersion r
-              in  value $ (shows mj . showChar '.' . shows mn) ""
+            ( "path"
+            , value (TL.fromChunks ("/" : List.intersperse "/" (pathInfo r)))
             )
+         ,
+            ( "query"
+            , value $
+               TL.decodeUtf8 $
+                  BB.toLazyByteString $
+                     "?" <> renderQueryBuilder False (queryString r)
+            )
+         , ("peer", value (show (remoteHost r)))
          ]
       , maybeToList $
          requestHeaderReferer r <&> \x ->
             ("referer", value (T.decodeUtf8 x))
-      , maybeToList $
-         requestHeaderUserAgent r <&> \x ->
-            ("user-agent", value (T.decodeUtf8 x))
-      ,
-         [ ("secure", value (isSecure r))
-         ,
-            ( "body-length"
-            , case requestBodyLength r of
-               ChunkedBody -> "chunked"
-               KnownLength x -> value x
-            )
-         , ("peer", value (show (remoteHost r)))
-         ]
       ]
 
 response :: Response -> [(Key, Value)]
