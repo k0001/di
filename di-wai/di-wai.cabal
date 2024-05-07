@@ -1,6 +1,6 @@
 cabal-version: 1.18
 name: di-wai
-version: 0.1
+version: 0.2
 author: Renzo Carbonara
 maintainer: renλren.zone
 copyright: Renzo Carbonara 2024
@@ -23,7 +23,6 @@ library
     clock,
     df1-wai,
     di-df1,
-    vault,
     wai
   ghc-options: -Wall -O2
 
