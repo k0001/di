@@ -1,3 +1,8 @@
+# Version 0.4.3
+
+* Added instances for `text`'s `Builder`.
+
+
 # Version 0.4.2
 
 * Remove a lot of inlining to make compilation faster.
