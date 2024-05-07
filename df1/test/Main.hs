@@ -14,6 +14,7 @@ import qualified Data.Text.Lazy as TL
 import Data.Time.Clock.System as Time
 import qualified Test.Tasty as Tasty
 import Test.Tasty.QuickCheck ((===))
+import Test.Tasty.HUnit ((@=?), testCase)
 import qualified Test.Tasty.QuickCheck as QC
 import qualified Test.Tasty.Runners as Tasty
 
@@ -43,6 +44,9 @@ tt = Tasty.testGroup "df1"
          let bl = BB.toLazyByteString (Df1.Render.log log0)
              blColor = BB.toLazyByteString (Df1.Render.logColorANSI log0)
          bl === removeAnsiEscapes blColor
+
+  , testCase "render.value" $ do
+      "a%20b%25c=d" @=?  BB.toLazyByteString (Df1.Render.value "a b%c=d")
   ]
 
 instance QC.Arbitrary Df1.Log where

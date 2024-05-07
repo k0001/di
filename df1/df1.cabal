@@ -42,7 +42,9 @@ test-suite test
     bytestring,
     df1,
     QuickCheck,
+    HUnit,
     text,
     time,
     tasty,
+    tasty-hunit,
     tasty-quickcheck

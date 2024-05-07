@@ -119,7 +119,7 @@ message x = eall (unMessage x)
   where
     {-# INLINE eall #-}
     eall = TL.encodeUtf8BuilderEscaped
-      $ BBP.condB (== 37) word8HexPercent  -- '%'
+      $ BBP.condB (== 0x25) word8HexPercent -- '%'
       $ BBP.condB isControl7 word8HexPercent
       $ BBP.liftFixedToBounded BBP.word8
 
@@ -189,8 +189,6 @@ key x = case TL.uncons (unKey x) of
 --
 -- * A \'%\' anywhere is always percent-escaped (\"%25\")"
 --
--- * A \'=\' anywhere is always percent-escaped (\"%3d\").
---
 -- * An ASCII-7 control character anywhere is always percent-escaped.
 --
 -- The output is encoded as UTF-8.
@@ -200,9 +198,8 @@ value x = eall (unValue x)
   where
     {-# INLINE eall #-}
     eall = TL.encodeUtf8BuilderEscaped
-      $ BBP.condB (== 0x20) word8HexPercent
-      $ BBP.condB (== 0x25) word8HexPercent
-      $ BBP.condB (== 0x3d) word8HexPercent
+      $ BBP.condB (== 0x20) word8HexPercent -- ' '
+      $ BBP.condB (== 0x25) word8HexPercent -- '%'
       $ BBP.condB isControl7 word8HexPercent
       $ BBP.liftFixedToBounded BBP.word8
 

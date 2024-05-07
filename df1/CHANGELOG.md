@@ -2,6 +2,8 @@
 
 * Added instances for `text`'s `Builder`.
 
+* Don't escape `=` in `Value`.
+
 
 # Version 0.4.2
 
