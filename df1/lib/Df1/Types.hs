@@ -29,7 +29,7 @@ import qualified Data.Fixed as Fixed
 import Data.Foldable (toList)
 import Data.Int (Int16, Int32, Int64, Int8)
 import Data.Semigroup (Semigroup ((<>)))
-import Data.Sequence as Seq
+import qualified Data.Sequence as Seq
 import Data.String (IsString (fromString))
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
